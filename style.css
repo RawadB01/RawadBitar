@@ -31,8 +31,7 @@ ul {padding:0;list-style:none}
 .top {position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line)}
 .bar,.brand,#primary,.cv,.contact,.contact a,.bottom,.inline,.section-head,.jump,.textlink,.result-meta,.paper-actions {display:flex;align-items:center}
 .bar {min-height:5.25rem;gap:clamp(1.3rem,3vw,2.85rem)}
-.brand {font:600 1.65rem/1 var(--serif);gap:.65rem;letter-spacing:-.045em;color:var(--ink);margin-right:auto;white-space:nowrap}
-.brand img {position:relative;top:-.08em}
+.brand {font:600 1.65rem/1 var(--serif);letter-spacing:-.045em;color:var(--ink);margin-right:auto;white-space:nowrap}
 .brand:hover,.cv:hover,#primary a:hover {text-decoration:none}
 #primary {gap:clamp(1.25rem,2.05vw,2.15rem);font-size:.98rem;font-weight:520}
 #primary a {color:var(--ink);position:relative;padding:.6rem 0}
@@ -181,8 +180,7 @@ pre {white-space:pre-wrap;overflow-wrap:anywhere;max-height:53vh;overflow:auto;b
   html {scroll-padding-top:5.6rem}
   body{font-size:1rem}
   .bar {min-height:4.25rem;gap:.8rem}
-  .brand {font-size:1.42rem;gap:.45rem}
-  .brand img {width:1.85rem;height:1.85rem}
+  .brand {font-size:1.42rem}
   .cv {padding:.37rem .72rem;font-size:.92rem}
   #toggle{width:1.9rem}
   .intro {display:flex;flex-direction:column-reverse;text-align:center;padding:2rem 0 2.45rem;gap:1.45rem}
