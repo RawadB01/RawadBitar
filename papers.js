@@ -40,7 +40,7 @@ function readPapers(source) {
     }
     if (!record.title || !record.year || source[i] !== '}') continue;
     record.bib = source.slice(m.index, i+1);
-    record.type = ({article:'Journal',inproceedings:'Conference',conference:'Conference',
+    record.type = record.type === 'Patent application' ? 'Patent filing' : ({article:'Journal',inproceedings:'Conference',conference:'Conference',
       phdthesis:'Thesis',misc:'Preprint',unpublished:'Preprint'})[record.kind] || 'Other';
     record.topics = (record.keywords || '').split(/[,;]/).map(v=>v.trim()).filter(Boolean);
     record.authors = (record.author || '').split(/\s+and\s+/i).map(a => a.split(', ').reverse().join(' '));
@@ -83,7 +83,14 @@ function paperRow(p, compact = false) {
     const cite=make('button','BibTeX','textlink');
     cite.setAttribute('aria-label','BibTeX for '+p.title);
     cite.onclick=()=>showCitation(p.bib);
-    if (p.url) actions.append(resource(p.url, /arxiv\.org/.test(p.url)?'arXiv':'Paper'));
+    if (p.url) {
+      const label = p.type === 'Patent filing' ? 'Patent record'
+        : /arxiv\.org/.test(p.url) ? 'arXiv'
+        : /openreview\.net/.test(p.url) ? 'OpenReview'
+        : /zenodo\.org/.test(p.url) ? 'Zenodo'
+        : /neurips\.cc/.test(p.url) ? 'NeurIPS' : 'Paper';
+      actions.append(resource(p.url, label));
+    }
     if (p.preprint) actions.append(resource(p.preprint,'arXiv'));
     actions.append(cite);
     body.append(actions);
@@ -130,7 +137,7 @@ if (byId('results')) {
     const matches=papers.filter(p=>
       (!year.value || year.value===p.year) && (!topic.value || p.topics.includes(topic.value)) &&
       (!type.value || type.value===p.type) &&
-      search.every(term=>normalize([p.title,p.authors.join(' '),p.venue,p.keywords,p.year].join(' ')).includes(term)));
+      search.every(term=>normalize([p.title,p.preprinttitle,p.authors.join(' '),p.venue,p.keywords,p.year].join(' ')).includes(term)));
     const params=new URLSearchParams();
     filters.filter(el=>el.value).forEach(el=>params.set(el.id,el.value));
     if (updateUrl && location.protocol !== 'file:') {
