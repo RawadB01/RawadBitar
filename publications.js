@@ -10,7 +10,7 @@ const bibliography = String.raw`
   note = {Accepted},
   keywords = {Representation Learning},
   url = {https://openreview.net/forum?id=tElW3FnYAX},
-  featured = {5}
+  featured = {1}
 }
 
 @inproceedings{Massny2027RightToBeForgotten,
@@ -50,7 +50,7 @@ const bibliography = String.raw`
   note = {Accepted},
   keywords = {Federated Learning},
   url = {https://neurips.cc/virtual/2026/poster/148208},
-  featured = {4}
+  featured = {2}
 }
 
 @misc{Xia2026SeFoRASketm,
@@ -163,7 +163,7 @@ const bibliography = String.raw`
   keywords = {Federated Learning},
   url = {https://ieeexplore.ieee.org/document/11523583},
   preprint = {https://arxiv.org/abs/2506.13561},
-  featured = {2}
+  featured = {3}
 }
 
 @article{Hofmeister2025AchievingDa,
@@ -388,8 +388,7 @@ const bibliography = String.raw`
   booktitle = {IEEE Information Theory Workshop (ITW)},
   year = {2026},
   keywords = {DNA-based Data Storage},
-  url = {https://arxiv.org/abs/2605.10919},
-  featured = {3}
+  url = {https://arxiv.org/abs/2605.10919}
 }
 
 @inproceedings{Erdogan2026PrivateInfi,
@@ -408,7 +407,7 @@ const bibliography = String.raw`
   year = {2026},
   keywords = {LoRA-based PEFT},
   url = {https://arxiv.org/pdf/2609.00078v1},
-  featured = {1}
+  featured = {4}
 }
 
 @inproceedings{Stylianou2026CSSQuantumi,
