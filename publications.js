@@ -47,7 +47,6 @@ const bibliography = String.raw`
   author = {S. Ergisi and L. Maßny and R. Bitar},
   booktitle = {Fortieth Annual Conference on Neural Information Processing Systems (NeurIPS)},
   year = {2026},
-  note = {Accepted},
   keywords = {Federated Learning},
   url = {https://neurips.cc/virtual/2026/poster/148208},
   featured = {2}
