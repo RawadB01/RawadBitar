@@ -16,19 +16,20 @@ document.addEventListener('click', e => {
 });
 const news = document.querySelector('.news');
 if (news) {
+  const recentCount = 4;
   const posts = [...news.children].sort((a,b) =>
     b.querySelector('time').dateTime.localeCompare(a.querySelector('time').dateTime));
   news.replaceChildren(...posts);
   const more = document.querySelector('#more-news');
   const fold = open => {
-    posts.forEach((post, index) => post.hidden = !open && index >= 3);
+    posts.forEach((post, index) => post.hidden = !open && index >= recentCount);
     more.textContent = open ? 'Show less' : 'Show all news';
     more.setAttribute('aria-expanded',open);
   };
-  if (posts.length > 3) {
+  if (posts.length > recentCount) {
     more.hidden = false;
     fold(false);
-    more.onclick = () => fold(posts[3].hidden);
+    more.onclick = () => fold(posts[recentCount].hidden);
   }
 }
 
@@ -46,8 +47,8 @@ document.querySelectorAll('#supervision-groups > details, .section-groups > deta
 
 for (const button of document.querySelectorAll('.group-heading button[aria-controls]')) {
   const container = document.getElementById(button.getAttribute('aria-controls'));
-  // Leave the nested semester lists under the reader's control.
-  const groups = [...container.querySelectorAll(':scope > details')];
+  // Include workshop subgroups, but leave individual course semesters alone.
+  const groups = [...container.querySelectorAll(':scope > details, .section-groups > details')];
   const allOpen = () => groups.every(group => group.hidden || group.open);
   const updateLabel = () => {
     button.hidden = groups.every(group => group.hidden);
@@ -70,15 +71,17 @@ for (const button of document.querySelectorAll('.group-heading button[aria-contr
 }
 
 if (document.querySelector('.teaching-groups, .section-groups')) {
+  const linkedGroups = '#course-groups > details, .section-groups > details';
   const openLinkedGroup = hash => {
     const target = document.getElementById(hash.slice(1));
-    const group = target?.closest('#course-groups > details, .section-groups > details');
-    if (group) group.open = true;
+    for (let group = target?.closest(linkedGroups); group; group = group.parentElement.closest(linkedGroups)) {
+      group.open = true;
+    }
   };
   openLinkedGroup(location.hash);
   window.addEventListener('hashchange', () => openLinkedGroup(location.hash));
   // Reopen a closed list even when the link matches the current URL.
-  for (const link of document.querySelectorAll('.list-page .jump a')) {
+  for (const link of document.querySelectorAll('.list-page a[href^="#"]')) {
     link.addEventListener('click', () => openLinkedGroup(link.hash));
   }
 

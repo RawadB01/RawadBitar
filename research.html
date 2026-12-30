@@ -4,11 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Research · Rawad Bitar</title>
-  <meta name="description" content="How much information do machines need to exchange to compute, learn and store data together? I study the limits of these systems and design codes to reach them.">
+  <meta name="description" content="I use coding theory and information theory to study how we learn from distributed data, store information in DNA and protect quantum information from errors.">
   <link rel="icon" type="image/svg+xml" href="mark.svg">
-  <link rel="stylesheet" href="style.css">
-  <script defer src="site.js"></script>
-  
+  <link rel="stylesheet" href="style.css?v=workshops-research-2">
+  <script defer src="site.js?v=service-itw-1"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -28,64 +27,156 @@
     <button id="toggle" aria-expanded="false" aria-controls="primary" aria-label="Menu"><svg aria-hidden="true" focusable="false" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
   </div>
 </header>
-<main id="main">
-<div class="mast"><div class="wrap"><h1>Research</h1>
-<p>How much information do machines need to exchange to compute, learn and store data together? I study the limits of these systems and design codes to reach them.</p>
-<nav class="jump" aria-label="On this page"><a href="#focus">Current interests</a>
-<a href="#more">Coding and distributed systems</a>
-<a href="#other">Related work</a></nav></div></div>
-<div class="wrap inner">
-<section id="focus" class="section ">
-  <h2>Current interests</h2>
-<article class="direction" id="adaptation"><h3>Federated fine-tuning of foundation models</h3>
-<p>How can devices adapt a large model together when they have different amounts of memory and bandwidth? We study low-rank adaptation (LoRA), where each device trains a small set of parameters. Our work looks at how to combine updates of different sizes and how to share them without a central server.</p>
-<div class="inline"><span>Publications</span><a href="publications.html?topic=LoRA-based%20PEFT" class="textlink">LoRA-based PEFT</a></div>
-</article>
-<article class="direction" id="trust"><h3>Trustworthy federated and decentralized learning</h3>
-<p>Federated learning lets people train a shared model while keeping their data on their own devices. Model updates can still reveal information, and unreliable or malicious devices can disrupt training. We study how much communication it takes to protect participants and keep learning reliable, both with and without a central server.</p>
-<div class="inline"><span>Publications</span><a href="publications.html?topic=Federated%20Learning" class="textlink">Federated Learning</a><a href="publications.html?topic=Decentralized%20Learning" class="textlink">Decentralized Learning</a></div>
-</article>
-<article class="direction" id="unlearning"><h3>Machine unlearning</h3>
-<p>When a person withdraws their data, what does it take to remove its influence from a model? We study how splitting a model into parts and selecting a core set of examples can reduce the work required to retrain it.</p>
-<div class="inline"><span>Publications</span><a href="publications.html?topic=Machine%20Unlearning" class="textlink">Machine Unlearning</a></div>
-</article>
-<article class="direction" id="dna"><h3>DNA-based storage and computing</h3>
-<p>DNA storage represents digital information in collections of short strands. We study how to label and retrieve data efficiently, how to keep a read request private, and how to account for errors when information is stored or processed in molecules.</p>
-<div class="inline"><span>Publications</span><a href="publications.html?topic=DNA-based%20Data%20Storage" class="textlink">DNA-based Data Storage</a></div>
-</article>
-</section>
-
-<section id="more" class="section ">
-  <h2>Coding theory and distributed systems</h2>
-
-<article class="direction" id="computing"><h3>Private and secure coded computing</h3>
-<p>A server can divide a large calculation across many workers. Some may be slow or return incorrect answers. We design codes that let the server recover a result while limiting what workers learn about the input. Matrix multiplication and private inference are two examples.</p>
-<div class="inline"><span>Publications</span><a href="publications.html?topic=Private%20and%20Secure%20Coded%20Computing" class="textlink">Private and Secure Coded Computing</a></div>
-</article>
-<article class="direction" id="distributed"><h3>Distributed learning</h3>
-<p>Training time can depend on the slowest worker. We study how to assign work, add redundancy and combine partial results so that a learning algorithm can make progress without waiting for every device.</p>
-<div class="inline"><span>Publications</span><a href="publications.html?topic=Distributed%20Learning" class="textlink">Distributed Learning</a></div>
-</article>
-<article class="direction" id="storage"><h3>Distributed storage</h3>
-<p>In a storage system spread over many machines, data must survive failures and remain private. We study how much a user must read and download to recover a file from a subset of servers, and how to reduce these costs with secret sharing.</p>
-<div class="inline"><span>Publications</span><a href="publications.html?topic=Privacy%20and%20Security%20in%20Distributed%20Storage" class="textlink">Privacy and Security in Distributed Storage</a></div>
-</article>
-<article class="direction" id="edits"><h3>Correcting insertions and deletions</h3>
-<p>Unlike a substitution, an insertion or deletion shifts the symbols that follow it. We study how to recover strings and multidimensional arrays after such changes, including the loss of entire rows or columns.</p>
-<div class="inline"><span>Publications</span><a href="publications.html?topic=Insertion%2FDeletion-Correcting%20Codes" class="textlink">Insertion/Deletion-Correcting Codes</a><a href="publications.html?topic=Function-Correcting%20Codes" class="textlink">Function-Correcting Codes</a></div>
-</article>
-<article class="direction" id="networks"><h3>Network coding</h3>
-<p>When intermediate nodes combine information as it moves through a network, a single corrupted transmission can affect several receivers. We study reliable communication when an adversary can observe only part of the network.</p>
-<div class="inline"><span>Publications</span><a href="publications.html?topic=Private%20and%20Secure%20Network%20Coding" class="textlink">Private and Secure Network Coding</a><a href="publications.html?topic=Channel%20Identification" class="textlink">Channel Identification</a></div>
-</article>
-
-</section>
-
-<section id="other" class="section ">
-  <h2>Related work</h2>
-<p>My other projects include work on quantum error correction and representation learning for medical data.</p><div class="inline"><a href="publications.html?topic=Quantum%20Error-Correcting%20Codes" class="textlink">Quantum Error-Correcting Codes</a><a href="publications.html?topic=Representation%20Learning" class="textlink">Representation Learning</a></div>
-</section>
-</div>
+<main id="main" class="list-page">
+  <div class="mast">
+    <div class="wrap">
+      <h1>Research</h1>
+      <p>I use coding theory and information theory to study how we learn from distributed data, store information in DNA and protect quantum information from errors.</p>
+    </div>
+  </div>
+  <div class="wrap inner">
+    <div class="group-heading">
+      <nav class="jump" aria-label="On this page">
+        <a href="#machine-learning">Machine learning</a>
+        <a href="#dna">DNA storage</a>
+        <a href="#coding">Coding and distributed systems</a>
+        <a href="#quantum">Quantum codes</a>
+      </nav>
+      <button class="textlink" id="toggle-research" type="button" aria-controls="research-groups" data-label="research topics" hidden>Expand all</button>
+    </div>
+    <div class="section-groups" id="research-groups">
+      <details id="machine-learning">
+        <summary class="group-title" id="focus">
+          <h2><svg aria-hidden="true" focusable="false" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>Machine Learning</h2>
+          <span class="research-question">How can devices train a shared model while protecting each participant’s data?</span>
+        </summary>
+        <div class="group-body">
+          <article class="direction" id="adaptation">
+            <h3>Federated fine-tuning of foundation models</h3>
+            <p>How can devices adapt a large model together when they have different amounts of memory and bandwidth? We study low-rank adaptation (LoRA), where each device trains a small set of parameters. Our work looks at how to combine updates of different sizes and how to share them without a central server.</p>
+            <div class="inline">
+              <span>Publications</span>
+              <a href="publications.html?topic=LoRA-based%20PEFT" class="textlink">LoRA-based PEFT</a>
+            </div>
+          </article>
+          <article class="direction" id="trust">
+            <h3>Trustworthy federated and decentralized learning</h3>
+            <p>Federated learning lets people train a shared model while keeping their data on their own devices. Model updates can still reveal information, and unreliable or malicious devices can disrupt training. We study how much communication it takes to protect participants and keep learning reliable, both with and without a central server.</p>
+            <div class="inline">
+              <span>Publications</span>
+              <a href="publications.html?topic=Federated%20Learning" class="textlink">Federated Learning</a>
+              <a href="publications.html?topic=Decentralized%20Learning" class="textlink">Decentralized Learning</a>
+            </div>
+          </article>
+          <article class="direction" id="distributed">
+            <h3>Distributed learning</h3>
+            <p>Training time can depend on the slowest worker. We study how to assign work, add redundancy and combine partial results so that a learning algorithm can make progress without waiting for every device.</p>
+            <div class="inline">
+              <span>Publications</span>
+              <a href="publications.html?topic=Distributed%20Learning" class="textlink">Distributed Learning</a>
+            </div>
+          </article>
+          <article class="direction" id="unlearning">
+            <h3>Machine unlearning</h3>
+            <p>When a person withdraws their data, what does it take to remove its influence from a model? We study how splitting a model into parts and selecting a core set of examples can reduce the work required to retrain it.</p>
+            <div class="inline">
+              <span>Publications</span>
+              <a href="publications.html?topic=Machine%20Unlearning" class="textlink">Machine Unlearning</a>
+            </div>
+          </article>
+          <article class="direction" id="representation">
+            <h3>Representation learning</h3>
+            <p>We study how models can learn to recognize patterns across different types of data. Our projects include detecting groups of nodes in graphs and combining multiple sources of medical data for Alzheimer’s classification.</p>
+            <div class="inline">
+              <span>Publications</span>
+              <a href="publications.html?topic=Representation%20Learning" class="textlink">Representation Learning</a>
+            </div>
+          </article>
+        </div>
+      </details>
+      <details id="dna">
+        <summary class="group-title">
+          <h2><svg aria-hidden="true" focusable="false" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2c0 11 14 9 14 20M19 2C19 13 5 11 5 22M6 5h12M8.2 8h7.6M6 19h12M8.2 16h7.6"/></svg>Coding for DNA-based data storage</h2>
+          <span class="research-question">How can we find a specific file in a pool of DNA strands without reading the whole collection?</span>
+        </summary>
+        <div class="group-body">
+          <article class="direction" id="dna-storage">
+            <h3>Labeling, retrieval and privacy</h3>
+            <p>DNA storage represents digital information in collections of short strands. We study how to label and retrieve data efficiently, how to keep a read request private, and how to account for errors when information is stored or processed in molecules.</p>
+            <div class="inline">
+              <span>Publications</span>
+              <a href="publications.html?topic=DNA-based%20Data%20Storage" class="textlink">DNA-based Data Storage</a>
+            </div>
+          </article>
+          <article class="direction" id="edits">
+            <h3>Correcting insertions and deletions</h3>
+            <p>Unlike a substitution, an insertion or deletion shifts the symbols that follow it. We study how to recover strings and multidimensional arrays after such changes, including the loss of entire rows or columns.</p>
+            <div class="inline">
+              <span>Publications</span>
+              <a href="publications.html?topic=Insertion%2FDeletion-Correcting%20Codes" class="textlink">Insertion/Deletion-Correcting Codes</a>
+            </div>
+          </article>
+          <article class="direction" id="function-correcting-codes">
+            <h3>Function-Correcting Codes</h3>
+            <p>We introduced the problem of protecting a function’s value against errors in the underlying data. For example, if we only need the number of ones in a binary string, how many extra bits must we store to recover that count after some bits flip?</p>
+            <div class="inline">
+              <span>Publications</span>
+              <a href="publications.html?topic=Function-Correcting%20Codes" class="textlink">Function-Correcting Codes</a>
+            </div>
+          </article>
+        </div>
+      </details>
+      <details id="coding">
+        <summary class="group-title" id="more">
+          <h2><svg aria-hidden="true" focusable="false" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="6" rx="1"/><rect x="2" y="16" width="8" height="6" rx="1"/><rect x="14" y="16" width="8" height="6" rx="1"/><path d="M12 8v4m-6 4v-4h12v4"/></svg>Coding Theory and Distributed Systems</h2>
+          <span class="research-question">How much redundancy do we need to recover data or finish a computation when machines fail?</span>
+        </summary>
+        <div class="group-body">
+          <article class="direction" id="computing">
+            <h3>Private and secure coded computing</h3>
+            <p>A server can divide a large calculation across many workers. Some may be slow or return incorrect answers. We design codes that let the server recover a result while limiting what workers learn about the input. Matrix multiplication and private inference are two examples.</p>
+            <div class="inline">
+              <span>Publications</span>
+              <a href="publications.html?topic=Private%20and%20Secure%20Coded%20Computing" class="textlink">Private and Secure Coded Computing</a>
+            </div>
+          </article>
+          <article class="direction" id="storage">
+            <h3>Distributed storage</h3>
+            <p>In a storage system spread over many machines, data must survive failures and remain private. We study how much a user must read and download to recover a file from a subset of servers, and how to reduce these costs with secret sharing.</p>
+            <div class="inline">
+              <span>Publications</span>
+              <a href="publications.html?topic=Privacy%20and%20Security%20in%20Distributed%20Storage" class="textlink">Privacy and Security in Distributed Storage</a>
+            </div>
+          </article>
+          <article class="direction" id="networks">
+            <h3>Network coding</h3>
+            <p>When intermediate nodes combine information as it moves through a network, a single corrupted transmission can affect several receivers. We study reliable communication when an adversary can observe only part of the network.</p>
+            <div class="inline">
+              <span>Publications</span>
+              <a href="publications.html?topic=Private%20and%20Secure%20Network%20Coding" class="textlink">Private and Secure Network Coding</a>
+              <a href="publications.html?topic=Channel%20Identification" class="textlink">Channel Identification</a>
+            </div>
+          </article>
+        </div>
+      </details>
+      <details id="quantum">
+        <summary class="group-title" id="other">
+          <h2><svg aria-hidden="true" focusable="false" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="12" rx="11" ry="4.3" transform="rotate(45 12 12)"/><ellipse cx="12" cy="12" rx="11" ry="4.3" transform="rotate(-45 12 12)"/><circle cx="12" cy="12" r="1.15" fill="currentColor"/></svg>Quantum Error-Correcting Codes</h2>
+          <span class="research-question">If one physical qubit is lost, how many other qubits do we need to access to recover it?</span>
+        </summary>
+        <div class="group-body">
+          <article class="direction" id="local-recovery">
+            <h3>Local recovery of quantum information</h3>
+            <p>We design codes that let us recover a lost qubit by accessing any one of several small groups of other qubits. We study how overlap between these groups affects how much information a code can store and how many errors it can correct.</p>
+            <div class="inline">
+              <span>Publications</span>
+              <a href="publications.html?topic=Quantum%20Error-Correcting%20Codes" class="textlink">Quantum Error-Correcting Codes</a>
+            </div>
+          </article>
+        </div>
+      </details>
+    </div>
+  </div>
 </main>
 <footer>
   <div class="wrap bottom">
