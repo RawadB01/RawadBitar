@@ -103,7 +103,7 @@ dd small {display:block;color:var(--sub);font-size:.935rem;margin-top:.12rem}
 .section>h3+.grid {margin-top:1rem}
 details {margin-top:1rem}
 summary {cursor:pointer;font-size:1rem;color:var(--blue);font-weight:600}
-details[open] summary {margin-bottom:.55rem}
+details[open]>summary {margin-bottom:.55rem}
 figure {margin-top:2.4rem}
 figure img {width:100%;height:auto;display:block;border-radius:.5rem}
 figcaption {font-size:.96rem;color:var(--sub);margin-top:.65rem}
@@ -121,33 +121,34 @@ footer {background:var(--tint);border-top:1px solid var(--line);padding:2.8rem 0
 }
 .teaching h2 .icon {color:var(--blue);width:.93em;height:.93em;margin-bottom:.12em}
 .teaching h2::after {content:"";flex:1;height:1px;background:var(--line);margin-left:.5rem}
-.supervision-heading {display:flex;align-items:center;gap:1.25rem;margin-bottom:1.25rem}
-.teaching .supervision-heading h2 {flex:1;margin:0}
-#toggle-supervision {min-height:2.75rem;white-space:nowrap}
-#supervision-groups {border:1px solid var(--line);border-radius:.65rem;overflow:hidden}
-#supervision-groups details {margin:0}
-#supervision-groups details+details {border-top:1px solid var(--line)}
-#supervision-groups summary {
+.group-heading {display:flex;align-items:center;gap:1.25rem;margin-bottom:1.25rem}
+.teaching .group-heading h2 {flex:1;margin:0}
+.group-heading button {min-height:2.75rem;white-space:nowrap}
+.teaching-groups {border:1px solid var(--line);border-radius:.65rem;overflow:hidden}
+.teaching-groups>details {margin:0}
+.teaching-groups>details+details {border-top:1px solid var(--line)}
+.group-title {
   display:flex;align-items:center;justify-content:space-between;gap:.9rem;
   padding:1.05rem 1.4rem;list-style:none;background:var(--tint);
 }
-#supervision-groups summary::-webkit-details-marker {display:none}
-#supervision-groups summary:focus-visible {outline-offset:-4px}
-#supervision-groups summary:hover,#supervision-groups details[open] summary {background:#e8f2fd}
-#supervision-groups h3 {display:flex;align-items:center;gap:.8rem;font-size:1.13rem}
-#supervision-groups h3::before {
+.group-title::-webkit-details-marker {display:none}
+.group-title:focus-visible {outline-offset:-4px}
+.group-title:hover,.teaching-groups details[open]>.group-title {background:#e8f2fd}
+.group-title h3 {display:flex;align-items:center;gap:.8rem;font-size:1.13rem}
+.group-title h3::before {
   content:"";flex:none;width:.48rem;height:.48rem;border-radius:50%;background:var(--blue);
 }
 #supervision-groups .count {
   font-size:.88rem;font-weight:600;line-height:1.6;letter-spacing:0;
   color:var(--blue);background:#dbeafa;padding:0 .55rem;border-radius:1rem;
 }
-#supervision-groups summary::after {
+.group-title::after {
   content:"";flex:none;width:.52rem;height:.52rem;margin-right:.22rem;
   border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-25%) rotate(45deg);
 }
-#supervision-groups details[open] summary::after {transform:translateY(25%) rotate(225deg)}
+.teaching-groups details[open]>.group-title::after {transform:translateY(25%) rotate(225deg)}
 #supervision-groups .rows {padding:0 1.4rem 1rem}
+.course-body {padding:.6rem 1.4rem 1.3rem}
 .teaching .course-links {align-items:baseline;margin-top:1rem}
 .teaching .course-links details {flex:1 1 11rem;margin:0;font-size:1rem;font-weight:400;color:var(--body)}
 .teaching .course-links summary {font-size:.965rem;font-weight:620}
@@ -155,20 +156,20 @@ footer {background:var(--tint);border-top:1px solid var(--line);padding:2.8rem 0
 @media(max-width:46rem){
   .teaching .inner .section {padding-block:2rem 0}
   .teaching .inner .section:last-child {padding-bottom:2rem}
-  .supervision-heading {flex-wrap:wrap;gap:.35rem .75rem;margin-bottom:.85rem}
-  .teaching .supervision-heading h2 {flex:auto}
-  #supervision-groups summary {padding:.95rem 1rem}
-  #supervision-groups h3 {font-size:1.04rem;gap:.55rem}
-  #supervision-groups .rows {padding-inline:1rem}
+  .group-heading {flex-wrap:wrap;gap:.35rem .75rem;margin-bottom:.85rem}
+  .teaching .group-heading h2 {flex:auto}
+  .group-title {padding:.95rem 1rem}
+  .group-title h3 {font-size:1.04rem;gap:.55rem}
+  #supervision-groups .rows,.course-body {padding-inline:1rem}
 }
 @media(max-width:28rem){
-  .teaching .supervision-heading h2 {flex-basis:100%}
+  #supervision-heading {flex-basis:100%}
   #toggle-supervision {margin-left:auto}
   .teaching h2::after {margin:0}
 }
 @media print{
-  #toggle-supervision,#supervision-groups summary::after {display:none}
-  #supervision-groups {overflow:visible}
+  .group-heading button,.group-title::after {display:none}
+  .teaching-groups {overflow:visible}
   .teaching h2,.teaching summary,.teaching h3 {break-after:avoid}
 }
 
