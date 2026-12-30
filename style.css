@@ -195,13 +195,13 @@ details[open]>.group-title::after {transform:translateY(25%) rotate(225deg)}
   display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);
   gap:1.4rem 2rem;align-items:center;break-inside:avoid;
 }
-.itw-feature h4 {
+#current-workshops h4 {
   font:500 clamp(1.7rem,2.7vw,2.05rem)/1.16 var(--serif);letter-spacing:-.03em;
-  margin:0 0 .65rem;color:var(--ink);text-wrap:balance;
+  margin:0 0 .65rem;color:#000;text-wrap:balance;
 }
 #current-workshops p {text-wrap:pretty}
 #workshops strong {color:var(--ink);font-weight:680}
-.itw-feature p a {font-weight:550}
+#current-workshops p a {font-weight:550}
 .workshop-info {display:grid;gap:.22rem;margin-top:.85rem;font-size:1rem;font-weight:560}
 .workshop-info li {display:flex;align-items:center;gap:.55rem}
 .workshop-info .icon {color:var(--blue)}
@@ -214,12 +214,11 @@ details[open]>.group-title::after {transform:translateY(25%) rotate(225deg)}
   grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);margin-top:1.65rem;
   padding-top:1.6rem;border-top:1px solid var(--line);font-size:1rem;
 }
-.workshop-secondary h4 {margin:0 0 .45rem;font-size:1.28rem;line-height:1.35;letter-spacing:-.018em}
 .workshop-secondary .inline {margin-top:.7rem;gap:.3rem 1.1rem;font-weight:450}
 .workshop-secondary figure>a {display:block}
 @media(max-width:54rem) {
   .itw-feature,.workshop-secondary {grid-template-columns:minmax(0,1fr);gap:1.15rem}
-  .itw-feature h4 {text-wrap:pretty}
+  #current-workshops h4 {text-wrap:pretty}
   .workshop-secondary figure {width:min(100%,29rem)}
 }
 @media(max-width:36rem) {
