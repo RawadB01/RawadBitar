@@ -32,28 +32,39 @@ if (news) {
   }
 }
 
-for (const group of document.querySelectorAll('#supervision-groups > details, .section-groups > details, #members')) {
-  const count = document.createElement('span');
-  count.className = 'count';
+function updateGroupCount(group) {
+  const heading = group.querySelector('h2, h3');
+  let count = heading.querySelector('.count');
+  if (!count) {
+    count = document.createElement('span');
+    count.className = 'count';
+    heading.append(count);
+  }
   count.textContent = group.querySelectorAll('dt, article').length;
-  group.querySelector('h2, h3').append(count);
 }
+document.querySelectorAll('#supervision-groups > details, .section-groups > details, #members').forEach(updateGroupCount);
 
 for (const button of document.querySelectorAll('.group-heading button[aria-controls]')) {
   const container = document.getElementById(button.getAttribute('aria-controls'));
   // Leave the nested semester lists under the reader's control.
   const groups = [...container.querySelectorAll(':scope > details')];
-  const allOpen = () => groups.every(group => group.open);
+  const allOpen = () => groups.every(group => group.hidden || group.open);
   const updateLabel = () => {
+    button.hidden = groups.every(group => group.hidden);
     button.textContent = allOpen() ? 'Collapse all' : 'Expand all';
     button.setAttribute('aria-label', button.textContent + ' ' + button.dataset.label);
   };
   for (const group of groups) group.addEventListener('toggle', updateLabel);
-  button.hidden = false;
+  container.addEventListener('groupschange', () => {
+    groups.filter(group => !group.hidden).forEach(updateGroupCount);
+    updateLabel();
+  });
   updateLabel();
   button.addEventListener('click', () => {
     const expand = !allOpen();
-    for (const group of groups) group.open = expand;
+    for (const group of groups) {
+      if (!group.hidden) group.open = expand;
+    }
     updateLabel();
   });
 }

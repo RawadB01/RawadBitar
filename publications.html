@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Publications · Rawad Bitar</title>
-  <meta name="description" content="Journal articles, conference papers, preprints, patent applications and my doctoral thesis.">
+  <meta name="description" content="Journal papers, conference papers, patent applications, preprints and my doctoral thesis.">
   <link rel="icon" type="image/svg+xml" href="mark.svg">
-  <link rel="stylesheet" href="style.css">
-  <script defer src="site.js"></script>
+  <link rel="stylesheet" href="style.css?v=publication-groups-1">
+  <script defer src="site.js?v=publication-groups-1"></script>
   <script defer src="publications.js"></script>
-  <script defer src="papers.js"></script>
+  <script defer src="papers.js?v=publication-groups-1"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -31,23 +31,62 @@
 </header>
 <main id="main">
 <div class="mast"><div class="wrap"><h1>Publications</h1>
-<p>Journal articles, conference papers, preprints, patent applications and my doctoral thesis.</p>
+<p>Journal papers, conference papers, patent applications, preprints and my doctoral thesis.</p>
 </div></div>
 <div class="wrap inner">
-<section class="catalogue" aria-label="Filter publications">
+<section class="catalogue" aria-label="Publication catalogue">
   <div class="filters">
     <label class="search"><svg aria-hidden="true" focusable="false" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="search" id="query" placeholder="Search title, author or venue" aria-label="Search title, author or venue"></label>
     <label class="choice"><select id="topic" aria-label="Research topic"><option value="">All topics</option></select></label>
     <label class="choice"><select id="year" aria-label="Publication year"><option value="">All years</option></select></label>
     <label class="choice"><select id="type" aria-label="Publication type"><option value="">All types</option></select></label>
   </div>
-  <div class="result-meta">
+  <div class="result-meta group-heading">
     <span id="count" role="status"></span>
     <button class="textlink" id="clear" hidden>Clear filters</button>
+    <button class="textlink" id="toggle-publications" type="button" aria-controls="results" data-label="publication types" hidden>Expand all</button>
     <button class="textlink" id="export"><svg aria-hidden="true" focusable="false" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Download BibTeX</button>
   </div>
   <noscript>Turn on JavaScript to filter publications or see <a href="https://scholar.google.com/citations?hl=en&amp;user=nV3wyv4AAAAJ">Google Scholar</a>.</noscript>
-  <div id="results"></div>
+  <div id="results" class="section-groups list-page">
+    <details id="journals" data-type="Journal" hidden>
+      <summary class="group-title">
+        <h2><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6C9 4 6 3.5 2 4v15c4-.5 7 0 10 2 3-2 6-2.5 10-2V4c-4-.5-7 0-10 2zm0 0v15"/></svg>Journal papers</h2>
+      </summary>
+      <div class="group-body"></div>
+    </details>
+    <details id="conferences" data-type="Conference" hidden>
+      <summary class="group-title">
+        <h2><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h16v3H4zM7 13l1.5 8h7L17 13M10 10V6l3-3"/><rect x="13" y="2" width="5" height="3" rx="1.5"/></svg>Conference papers</h2>
+      </summary>
+      <div class="group-body"></div>
+    </details>
+    <details id="patents" data-type="Patent filing" hidden>
+      <summary class="group-title">
+        <h2><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9zM9 20h6m-5 2h4M12 17v-6m-2-2 2 2 2-2"/></svg>Patents</h2>
+      </summary>
+      <div class="group-body"></div>
+    </details>
+    <details id="preprints" data-type="Preprint" hidden>
+      <summary class="group-title">
+        <h2><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h4"/></svg>Preprints</h2>
+      </summary>
+      <div class="group-body"></div>
+    </details>
+    <details id="thesis" data-type="Thesis" hidden>
+      <summary class="group-title">
+        <h2><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m2 8 10-5 10 5-10 5zM5 10v6c4 3 10 3 14 0v-6m3-2v8"/></svg>Thesis</h2>
+      </summary>
+      <div class="group-body"></div>
+    </details>
+    <details id="other" data-type="Other" hidden>
+      <summary class="group-title">
+        <h2><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v15H3zM7 9h10M7 13h7"/></svg>Other publications</h2>
+      </summary>
+      <div class="group-body"></div>
+    </details>
+  </div>
+  <p class="noresults" hidden>No matches. Try another keyword or clear the filters.</p>
 </section>
 <dialog id="citation" aria-labelledby="dialog-title">
   <div class="section-head"><h2 id="dialog-title">BibTeX</h2><button aria-label="Close citation" id="close" class="close">×</button></div>

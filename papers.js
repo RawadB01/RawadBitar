@@ -41,7 +41,7 @@ function readPapers(source) {
     if (!record.title || !record.year || source[i] !== '}') continue;
     record.bib = source.slice(m.index, i+1);
     record.type = record.type === 'Patent application' ? 'Patent filing' : ({article:'Journal',inproceedings:'Conference',conference:'Conference',
-      phdthesis:'Thesis',misc:'Preprint',unpublished:'Preprint'})[record.kind] || 'Other';
+      phdthesis:'Thesis',mastersthesis:'Thesis',misc:'Preprint',unpublished:'Preprint'})[record.kind] || 'Other';
     record.topics = (record.keywords || '').split(/[,;]/).map(v=>v.trim()).filter(Boolean);
     record.authors = (record.author || '').split(/\s+and\s+/i).map(a => a.split(', ').reverse().join(' '));
     record.venue = record.journal || record.booktitle || record.school || record.howpublished || record.publisher || '';
@@ -65,10 +65,14 @@ function resource(url, label) {
 }
 function paperRow(p, compact = false) {
   const row = make('article', '', 'paper');
-  const meta = make('div','','paper-meta');
-  meta.append(make('strong',p.year),make('span',p.type));
+  // The homepage needs its own year and type. The catalogue has section headings.
+  if (compact) {
+    const meta = make('div','','paper-meta');
+    meta.append(make('strong',p.year),make('span',p.type));
+    row.append(meta);
+  }
   const body = make('div','','paper-body');
-  const title = make('h3');
+  const title = make(compact ? 'h3' : 'h4');
   title.append(resource(p.url,p.title));
   const authors = make('p','','authors');
   p.authors.forEach((author,i) => {
@@ -84,7 +88,7 @@ function paperRow(p, compact = false) {
     cite.setAttribute('aria-label','BibTeX for '+p.title);
     cite.onclick=()=>showCitation(p.bib);
     if (p.url) {
-      const label = p.type === 'Patent filing' ? 'Patent record'
+      const label = p.type === 'Patent filing' ? 'Patent application'
         : /arxiv\.org/.test(p.url) ? 'arXiv'
         : /openreview\.net/.test(p.url) ? 'OpenReview'
         : /zenodo\.org/.test(p.url) ? 'Zenodo'
@@ -95,7 +99,7 @@ function paperRow(p, compact = false) {
     actions.append(cite);
     body.append(actions);
   }
-  row.append(meta,body);
+  row.append(body);
   return row;
 }
 const papers = readPapers(bibliography);
@@ -125,13 +129,47 @@ function showCitation(bib) {
   dlg.showModal();
 }
 if (byId('results')) {
+  const results = byId('results');
+  const groups = [...results.querySelectorAll('details[data-type]')].filter(group => {
+    if (papers.some(p => p.type === group.dataset.type)) return true;
+    group.remove();
+    return false;
+  });
   const filters=['query','topic','year','type'].map(byId);
   const [query,topic,year,type] = filters;
   const fill=(el,options)=> [...new Set(options)].forEach(v=>el.add(new Option(v,v)));
   fill(topic,papers.flatMap(p=>p.topics).sort());
   fill(year,papers.map(p=>p.year));
-  fill(type,papers.map(p=>p.type).sort());
+  fill(type,groups.map(group=>group.dataset.type));
   const normalize=s=>s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replace(/ß/g,'ss');
+  let openBeforeFiltering;
+  function renderGroups(matches, filtering) {
+    if (filtering && !openBeforeFiltering) {
+      openBeforeFiltering = new Set(groups.filter(group => group.open));
+    }
+    for (const group of groups) {
+      const entries = matches.filter(p => p.type === group.dataset.type);
+      group.hidden = entries.length === 0;
+      if (filtering) group.open = !group.hidden;
+      else if (openBeforeFiltering) group.open = openBeforeFiltering.has(group);
+
+      // readPapers returns newest first. Keep the bibliography order within each year.
+      const body = group.querySelector('.group-body');
+      body.replaceChildren();
+      let section, lastYear;
+      for (const paper of entries) {
+        if (paper.year !== lastYear) {
+          lastYear = paper.year;
+          section = make('section', '', 'publication-year');
+          section.append(make('h3', paper.year));
+          body.append(section);
+        }
+        section.append(paperRow(paper));
+      }
+    }
+    if (!filtering) openBeforeFiltering = null;
+    results.dispatchEvent(new Event('groupschange'));
+  }
   function filter(updateUrl) {
     const search=normalize(query.value.trim()).split(/\s+/);
     const matches=papers.filter(p=>
@@ -147,8 +185,8 @@ if (byId('results')) {
     }
     byId('count').textContent=matches.length+(matches.length===1?' publication':' publications');
     byId('clear').hidden=!params.toString();
-    byId('results').replaceChildren(...matches.map(p=>paperRow(p)));
-    if (!matches.length) byId('results').append(make('p','No matches. Try another keyword or clear the filters.','noresults'));
+    renderGroups(matches, !!params.toString());
+    document.querySelector('.noresults').hidden = matches.length > 0;
     byId('export').disabled=!matches.length;
     byId('export').onclick=()=>{
       const bib=matches.map(p=>p.bib).join('\n\n')+'\n';
