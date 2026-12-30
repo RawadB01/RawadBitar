@@ -228,9 +228,15 @@ details[open]>.group-title::after {transform:translateY(25%) rotate(225deg)}
 .paper-meta strong,.paper-meta span {display:block}
 .paper-meta {font-size:.94rem;color:var(--sub);line-height:1.5}
 .paper-meta strong {font-weight:600;color:var(--blue);font-size:1.12rem;font-variant-numeric:tabular-nums}
-.paper-body h3 {font-weight:620;font-size:1.2rem}
-.paper-body h3 a {color:var(--ink)}
-.paper-body h3 a:hover {color:var(--blue)}
+.paper-body h3,.paper-body h4 {margin:0;font-weight:620;font-size:1.2rem;line-height:1.4;letter-spacing:-.018em;color:var(--ink)}
+.paper-body :is(h3,h4) a {color:var(--ink)}
+.paper-body :is(h3,h4) a:hover {color:var(--blue)}
+#results>details {margin-top:0}
+#results>details:not([hidden])~details {margin-top:1rem}
+.publication-year h3 {font-variant-numeric:tabular-nums}
+.publication-year .paper {display:block;border:0;padding:0}
+.publication-year .paper+.paper {border-top:1px solid var(--line);margin-top:1.3rem;padding-top:1.3rem}
+.publication-year .paper-actions {flex-wrap:wrap;row-gap:.35rem}
 .authors,.venue {font-size:1rem;line-height:1.55}
 .authors {margin-top:.38rem}
 .authors strong {font-weight:650}
@@ -316,7 +322,7 @@ pre {white-space:pre-wrap;overflow-wrap:anywhere;max-height:53vh;overflow:auto;b
   .paper {display:block}
   .paper-meta {display:flex;align-items:baseline;gap:1rem;margin-bottom:.55rem}
   .paper-meta strong {font-size:1rem}
-  .paper h3 {font-size:1.13rem}
+  .paper h3,.paper h4 {font-size:1.13rem}
   .authors,.venue {font-size:.97rem}
   .catalogue {padding:2rem 0}
   .result-meta {gap:.7rem 1.1rem}
