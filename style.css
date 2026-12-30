@@ -178,6 +178,40 @@ details[open]>.group-title::after {transform:translateY(25%) rotate(225deg)}
   display:flex;align-items:center;gap:1rem;color:var(--blue);margin-bottom:1.2rem;
 }
 .group-body section>h3::after {content:"";flex:1;height:1px;background:var(--line)}
+
+/* Service and Awards */
+#service-groups .rows>div:first-child {padding-top:0}
+#service-groups .section-groups {margin-top:1.55rem}
+#previous-workshops>.group-title {padding-block:.95rem}
+.itw-feature {
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);
+  gap:1.4rem 2rem;align-items:center;break-inside:avoid;
+}
+.itw-feature h4 {
+  font:500 clamp(1.7rem,2.7vw,2.05rem)/1.16 var(--serif);letter-spacing:-.03em;
+  margin:0 0 .65rem;color:var(--ink);text-wrap:balance;
+}
+.itw-feature p {text-wrap:pretty}
+.itw-feature p a {font-weight:550}
+.itw-info {display:grid;gap:.22rem;margin-top:.85rem;font-size:1rem;font-weight:560}
+.itw-info li {display:flex;align-items:center;gap:.55rem}
+.itw-info .icon {color:var(--blue)}
+.itw-feature figure {margin:0}
+.itw-feature figcaption {margin-top:.45rem;font-size:.9rem}
+.itw-feature .inline {grid-column:1/-1;margin:0;font-weight:600}
+.itw-link {color:white;background:#0b559f;border-radius:.42rem;padding:.58rem 1rem}
+.itw-link:hover {background:#093d76;text-decoration:none}
+@media(max-width:54rem) {
+  .itw-feature {grid-template-columns:minmax(0,1fr);gap:1.15rem}
+  .itw-feature h4 {text-wrap:pretty}
+}
+@media(max-width:36rem) {
+  .itw-feature .inline {align-items:start;flex-direction:column}
+  #service-groups .group-title {gap:.6rem}
+  #service-groups .group-title h2 {min-width:0;gap:.45rem;letter-spacing:-.025em}
+  #previous-workshops h3::before {display:none}
+}
+
 .presentation+.presentation {margin-top:1.3rem;border-top:1px solid var(--line);padding-top:1.3rem}
 .presentation h3,.presentation h4 {
   margin:0;font-size:1.13rem;line-height:1.4;font-weight:625;letter-spacing:-.018em;color:var(--ink);
