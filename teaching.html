@@ -6,8 +6,8 @@
   <title>Teaching · Rawad Bitar</title>
   <meta name="description" content="My teachers shaped the way I think about research. In my own courses, I want students to try out an idea, test it in code and explain what they learned.">
   <link rel="icon" type="image/svg+xml" href="mark.svg">
-  <link rel="stylesheet" href="style.css?v=teaching-2">
-  <script defer src="site.js?v=teaching-1"></script>
+  <link rel="stylesheet" href="style.css?v=teaching-3">
+  <script defer src="site.js?v=teaching-3"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -38,16 +38,16 @@
 </div></div>
 <div class="wrap inner">
   <section id="supervision" class="section" aria-labelledby="supervision-heading">
-    <div class="supervision-heading">
+    <div class="group-heading">
       <h2 id="supervision-heading">
         <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m2 8 10-5 10 5-10 5zM5 10v6c4 3 10 3 14 0v-6m3-2v8"/></svg>
         Student supervision
       </h2>
-      <button class="textlink" id="toggle-supervision" type="button" aria-controls="supervision-groups" hidden>Expand all</button>
+      <button class="textlink" id="toggle-supervision" type="button" aria-controls="supervision-groups" data-label="supervision groups" hidden>Expand all</button>
     </div>
-    <div id="supervision-groups">
+    <div id="supervision-groups" class="teaching-groups">
       <details>
-        <summary><h3>Master’s theses</h3></summary>
+        <summary class="group-title"><h3>Master’s theses</h3></summary>
         <dl class="rows">
           <div><dt>Stefan Schärdinger</dt><dd>On distributed trustworthy AI through Federated Learning and verifiable inference<small>Co-supervised with Fariba Abbasi, submitted in November 2026</small></dd></div>
           <div><dt>Ata Shaker</dt><dd>Temporal Subgraph Federated Learning<small>Co-supervised with Maximilian Egger</small></dd></div>
@@ -64,7 +64,7 @@
         </dl>
       </details>
       <details>
-        <summary><h3>Bachelor’s theses</h3></summary>
+        <summary class="group-title"><h3>Bachelor’s theses</h3></summary>
         <dl class="rows">
           <div><dt>Steven Salloum</dt><dd>Optimising Work Distribution Strategies in Distributed Machine Learning<small>Submitted in September 2026</small></dd></div>
           <div><dt>Karim Ezzeddine</dt><dd>DNA as a Molecular Computer: Designing Logic, Arithmetic, and Control Circuits<small>Co-supervised with Yue Xia, submitted in July 2025</small></dd></div>
@@ -72,7 +72,7 @@
         </dl>
       </details>
       <details>
-        <summary><h3>Research internships</h3></summary>
+        <summary class="group-title"><h3>Research internships</h3></summary>
         <dl class="rows">
           <div><dt>Steven Salloum</dt><dd>Development of a Fully Automated FPGA-Based Double-Pulse Test Platform<small>Ingenieur Praxis, submitted in July 2026</small></dd></div>
           <div><dt>Sena Ergisi</dt><dd>Coding for Privacy and Security in Federated Learning<small>Co-supervised with Luis Maßny, March 2024–July 2024</small></dd></div>
@@ -98,75 +98,103 @@
   </section>
 
   <section id="courses" class="section" aria-labelledby="courses-heading">
-    <h2 id="courses-heading">
-      <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6C9 4 6 3.5 2 4v15c4-.5 7 0 10 2 3-2 6-2.5 10-2V4c-4-.5-7 0-10 2zm0 0v15"/></svg>
-      Teaching
-    </h2>
-    <article class="direction" id="coded-distributed-computing">
-      <h3>Coded Distributed Computing</h3>
-      <p>I developed this course and began teaching it at TUM in Winter Semester 2026/27.</p>
-      <p>Suppose we split a matrix multiplication across ten computers. Can we recover the product from the first eight replies, no matter which two computers are slow? We learn how to encode the matrices so that any eight results suffice, and how much extra computation, storage and communication this requires. We then explore how to correct errors, keep inputs private and apply these ideas to polynomial evaluation and distributed learning.</p>
-      <div class="inline course-links">
-        <a class="textlink" href="https://www.ce.cit.tum.de/en/lnt/lehrveranstaltungen/lectures/coded-distributed-computing/" aria-label="Course details at TUM for Coded Distributed Computing">Course details at TUM</a>
-        <details>
-          <summary>Semesters taught</summary>
-          <ul class="plain">
-            <li>Winter 2026/27</li>
-          </ul>
-        </details>
-      </div>
-    </article>
-    <article class="direction">
-      <h3>Trustworthy Distributed Learning</h3>
-      <p>I designed this advanced master’s course in summer 2022. It focuses on federated learning, where clients train a shared model while keeping their data local.</p>
-      <p>If secure aggregation hides each client’s update, how can we keep malicious clients from corrupting the model? We explore this tension between privacy and Byzantine robustness. We study how differential privacy limits what a model reveals about its training data and how low-rank adaptation (LoRA) lets clients fine-tune large language models while exchanging fewer parameters.</p>
-      <p>In a semester-long project, students implement and test a method of their choice, measure how privacy or robustness affects model performance, and present their findings in a poster session.</p>
-      <div class="inline course-links">
-        <a class="textlink" href="https://www.ce.cit.tum.de/en/lnt/lehrveranstaltungen/lectures/trustworthy-distributed-learning/" aria-label="Course details at TUM for Trustworthy Distributed Learning">Course details at TUM</a>
-        <details>
-          <summary>Semesters taught</summary>
-          <ul class="plain">
-            <li>Winter 2026/27</li>
-            <li>Winter 2025/26</li>
-            <li>Winter 2024/25</li>
-            <li>Winter 2023/24</li>
-            <li>Winter 2022/23</li>
-          </ul>
-        </details>
-      </div>
-    </article>
-    <article class="direction">
-      <h3>Coding Theory for Storage and Networks</h3>
-      <p>Antonia Wachter-Zeh developed this research-oriented master’s course. Each semester we select topics such as locally repairable codes, interleaved Reed–Solomon codes, insertion and deletion errors, and rank-metric codes. Students implement the codes in lab sessions every two weeks.</p>
-      <div class="inline course-links">
-        <a class="textlink" href="https://www.ce.cit.tum.de/en/lnt/teaching/lectures/coding-theory-for-storage-and-networks/" aria-label="Course details at TUM for Coding Theory for Storage and Networks">Course details at TUM</a>
-        <details>
-          <summary>Semesters taught</summary>
-          <ul class="plain">
-            <li>Summer 2025 · with Jessica Bariffi</li>
-            <li>Summer 2024 · with Violetta Weger</li>
-            <li>Summer 2023 · sole lecturer</li>
-            <li>Summer 2022 · with Serge Kas Hanna</li>
-            <li>Summer 2021 · with Sven Puchinger</li>
-            <li>Summer 2020 · with Alessandro Neri</li>
-          </ul>
-        </details>
-      </div>
-    </article>
-    <article class="direction">
-      <h3>Security in Communication and Storage</h3>
-      <p>I co-taught this master’s course with its creator, Antonia Wachter-Zeh. The course covers secret sharing, differential privacy and code-based cryptography, with applications to communication and storage systems.</p>
-      <div class="inline course-links">
-        <a class="textlink" href="https://www.ce.cit.tum.de/en/lnt/teaching/lectures/security-in-communications-and-storage/" aria-label="Course details at TUM for Security in Communication and Storage">Course details at TUM</a>
-        <details>
-          <summary>Semesters taught</summary>
-          <ul class="plain">
-            <li>Winter 2021/22 · with Antonia Wachter-Zeh</li>
-            <li>Winter 2020/21 · with Antonia Wachter-Zeh</li>
-          </ul>
-        </details>
-      </div>
-    </article>
+    <div class="group-heading">
+      <h2 id="courses-heading">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6C9 4 6 3.5 2 4v15c4-.5 7 0 10 2 3-2 6-2.5 10-2V4c-4-.5-7 0-10 2zm0 0v15"/></svg>
+        Teaching
+      </h2>
+      <button class="textlink" id="toggle-courses" type="button" aria-controls="course-groups" data-label="courses" hidden>Expand all</button>
+    </div>
+    <div id="course-groups" class="teaching-groups">
+      <details id="coded-distributed-computing">
+        <summary class="group-title"><h3>Coded Distributed Computing</h3></summary>
+        <div class="course-body">
+          <p>I developed this course and began teaching it at TUM in Winter Semester 2026/27.</p>
+          <p>Suppose we split a matrix multiplication across ten computers. Can we recover the product from the first eight replies, no matter which two computers are slow? We learn how to encode the matrices so that any eight results suffice, and how much extra computation, storage and communication this requires. We then explore how to correct errors, keep inputs private and apply these ideas to polynomial evaluation and distributed learning.</p>
+          <div class="inline course-links">
+            <a class="textlink" href="https://www.ce.cit.tum.de/en/lnt/lehrveranstaltungen/lectures/coded-distributed-computing/" aria-label="Course details at TUM for Coded Distributed Computing">Course details at TUM</a>
+            <details>
+              <summary>Semesters taught</summary>
+              <ul class="plain">
+                <li>Winter 2026/27</li>
+              </ul>
+            </details>
+          </div>
+        </div>
+      </details>
+      <details id="trustworthy-distributed-learning">
+        <summary class="group-title"><h3>Trustworthy Distributed Learning</h3></summary>
+        <div class="course-body">
+          <p>I developed this advanced master’s course in summer 2022. It focuses on federated learning, where clients train a shared model while keeping their data local.</p>
+          <p>If secure aggregation hides each client’s update, how can we keep malicious clients from corrupting the model? We explore this tension between privacy and Byzantine robustness. We study how differential privacy limits what a model reveals about its training data and how low-rank adaptation (LoRA) lets clients fine-tune large language models while exchanging fewer parameters.</p>
+          <p>In a semester-long project, students implement and test a method of their choice, measure how privacy or robustness affects model performance, and present their findings in a poster session.</p>
+          <div class="inline course-links">
+            <a class="textlink" href="https://www.ce.cit.tum.de/en/lnt/lehrveranstaltungen/lectures/trustworthy-distributed-learning/" aria-label="Course details at TUM for Trustworthy Distributed Learning">Course details at TUM</a>
+            <details>
+              <summary>Semesters taught</summary>
+              <ul class="plain">
+                <li>Winter 2026/27</li>
+                <li>Winter 2025/26</li>
+                <li>Winter 2024/25</li>
+                <li>Winter 2023/24</li>
+                <li>Winter 2022/23</li>
+              </ul>
+            </details>
+          </div>
+        </div>
+      </details>
+      <details id="coding-theory-for-storage-and-networks">
+        <summary class="group-title"><h3>Coding Theory for Storage and Networks</h3></summary>
+        <div class="course-body">
+          <p>Antonia Wachter-Zeh developed this research-oriented master’s course. Each semester we select topics such as locally repairable codes, interleaved Reed–Solomon codes, insertion and deletion errors, and rank-metric codes. Students implement the codes in lab sessions every two weeks.</p>
+          <div class="inline course-links">
+            <a class="textlink" href="https://www.ce.cit.tum.de/en/lnt/teaching/lectures/coding-theory-for-storage-and-networks/" aria-label="Course details at TUM for Coding Theory for Storage and Networks">Course details at TUM</a>
+            <details>
+              <summary>Semesters taught</summary>
+              <ul class="plain">
+                <li>Summer 2025 · with Jessica Bariffi</li>
+                <li>Summer 2024 · with Violetta Weger</li>
+                <li>Summer 2023 · sole lecturer</li>
+                <li>Summer 2022 · with Serge Kas Hanna</li>
+                <li>Summer 2021 · with Sven Puchinger</li>
+                <li>Summer 2020 · with Alessandro Neri</li>
+              </ul>
+            </details>
+          </div>
+        </div>
+      </details>
+      <details id="channel-coding">
+        <summary class="group-title"><h3>Channel Coding</h3></summary>
+        <div class="course-body">
+          <p>I co-taught this master’s course with Antonia Wachter-Zeh. How can a receiver tell which bit flipped during transmission? We use a Hamming code to show how adding three check bits to four data bits lets us locate and correct a single error. We then study how to encode and decode Reed–Solomon, BCH and convolutional codes for reliable communication and storage.</p>
+          <div class="inline course-links">
+            <a class="textlink" href="https://www.ce.cit.tum.de/en/lnt/teaching/lectures/channel-coding/" aria-label="Course details at TUM for Channel Coding">Course details at TUM</a>
+            <details>
+              <summary>Semesters taught</summary>
+              <ul class="plain">
+                <li>Winter 2024/25 · with Antonia Wachter-Zeh</li>
+              </ul>
+            </details>
+          </div>
+        </div>
+      </details>
+      <details id="security-in-communication-and-storage">
+        <summary class="group-title"><h3>Security in Communication and Storage</h3></summary>
+        <div class="course-body">
+          <p>I co-taught this master’s course with its creator, Antonia Wachter-Zeh. The course covers secret sharing, differential privacy and code-based cryptography, with applications to communication and storage systems.</p>
+          <div class="inline course-links">
+            <a class="textlink" href="https://www.ce.cit.tum.de/en/lnt/teaching/lectures/security-in-communications-and-storage/" aria-label="Course details at TUM for Security in Communication and Storage">Course details at TUM</a>
+            <details>
+              <summary>Semesters taught</summary>
+              <ul class="plain">
+                <li>Winter 2021/22 · with Antonia Wachter-Zeh</li>
+                <li>Winter 2020/21 · with Antonia Wachter-Zeh</li>
+              </ul>
+            </details>
+          </div>
+        </div>
+      </details>
+    </div>
   </section>
 
   <section id="assistant" class="section" aria-labelledby="assistant-heading">

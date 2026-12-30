@@ -32,21 +32,23 @@ if (news) {
   }
 }
 
-const supervision = document.querySelector('#supervision-groups');
-if (supervision) {
-  const groups = [...supervision.querySelectorAll('details')];
-  const button = document.querySelector('#toggle-supervision');
+for (const group of document.querySelectorAll('#supervision-groups > details')) {
+  const count = document.createElement('span');
+  count.className = 'count';
+  count.textContent = group.querySelectorAll('dt').length;
+  group.querySelector('summary h3').append(count);
+}
+
+for (const button of document.querySelectorAll('.teaching .group-heading button')) {
+  const container = document.getElementById(button.getAttribute('aria-controls'));
+  // Leave the nested semester lists under the reader's control.
+  const groups = [...container.querySelectorAll(':scope > details')];
   const allOpen = () => groups.every(group => group.open);
   const updateLabel = () => {
     button.textContent = allOpen() ? 'Collapse all' : 'Expand all';
+    button.setAttribute('aria-label', button.textContent + ' ' + button.dataset.label);
   };
-  for (const group of groups) {
-    const count = document.createElement('span');
-    count.className = 'count';
-    count.textContent = group.querySelectorAll('dt').length;
-    group.querySelector('summary h3').append(count);
-    group.addEventListener('toggle', updateLabel);
-  }
+  for (const group of groups) group.addEventListener('toggle', updateLabel);
   button.hidden = false;
   updateLabel();
   button.addEventListener('click', () => {
@@ -54,14 +56,26 @@ if (supervision) {
     for (const group of groups) group.open = expand;
     updateLabel();
   });
+}
 
-  // Include all student records in print, then restore the reader's choices.
-  let closedForScreen = [];
+if (document.querySelector('.teaching-groups')) {
+  const openLinkedCourse = () => {
+    const course = document.querySelector('#course-groups > details:target');
+    if (course) course.open = true;
+  };
+  openLinkedCourse();
+  window.addEventListener('hashchange', openLinkedCourse);
+
+  // Print all supervision records, courses and semesters, then restore the screen.
+  let closedForScreen;
   window.addEventListener('beforeprint', () => {
-    closedForScreen = groups.filter(group => !group.open);
+    if (closedForScreen) return;
+    closedForScreen = document.querySelectorAll('.teaching-groups details:not([open])');
     for (const group of closedForScreen) group.open = true;
   });
   window.addEventListener('afterprint', () => {
+    if (!closedForScreen) return;
     for (const group of closedForScreen) group.open = false;
+    closedForScreen = null;
   });
 }
