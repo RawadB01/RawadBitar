@@ -210,6 +210,11 @@ details[open]>.group-title::after {transform:translateY(25%) rotate(225deg)}
 .itw-feature .inline {grid-column:1/-1;margin:0;font-weight:600}
 .itw-link {color:white;background:#0b559f;border-radius:.42rem;padding:.58rem 1rem}
 .itw-link:hover {background:#093d76;text-decoration:none}
+.home-itw h2 {margin-bottom:0}
+.home-itw .workshop-info {display:flex;flex-wrap:wrap;gap:.45rem 1.25rem}
+.home-itw p {margin-block:1rem 1.25rem;text-wrap:pretty}
+.home-itw .inline {gap:.75rem 1.2rem}
+.home-itw img {display:block;width:100%;height:auto;border-radius:.5rem}
 .workshop-secondary {
   grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);margin-top:1.65rem;
   padding-top:1.6rem;border-top:1px solid var(--line);font-size:1rem;
@@ -218,6 +223,7 @@ details[open]>.group-title::after {transform:translateY(25%) rotate(225deg)}
 .workshop-secondary figure>a {display:block}
 @media(max-width:54rem) {
   .itw-feature,.workshop-secondary {grid-template-columns:minmax(0,1fr);gap:1.15rem}
+  .home-itw img {grid-row:1}
   #current-workshops h4 {text-wrap:pretty}
   .workshop-secondary figure {width:min(100%,29rem)}
 }

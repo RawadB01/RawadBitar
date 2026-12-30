@@ -16,19 +16,20 @@ document.addEventListener('click', e => {
 });
 const news = document.querySelector('.news');
 if (news) {
+  const recentCount = 4;
   const posts = [...news.children].sort((a,b) =>
     b.querySelector('time').dateTime.localeCompare(a.querySelector('time').dateTime));
   news.replaceChildren(...posts);
   const more = document.querySelector('#more-news');
   const fold = open => {
-    posts.forEach((post, index) => post.hidden = !open && index >= 3);
+    posts.forEach((post, index) => post.hidden = !open && index >= recentCount);
     more.textContent = open ? 'Show less' : 'Show all news';
     more.setAttribute('aria-expanded',open);
   };
-  if (posts.length > 3) {
+  if (posts.length > recentCount) {
     more.hidden = false;
     fold(false);
-    more.onclick = () => fold(posts[3].hidden);
+    more.onclick = () => fold(posts[recentCount].hidden);
   }
 }
 
