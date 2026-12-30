@@ -85,7 +85,7 @@ ul {padding:0;list-style:none}
 .inner .section:first-child {border-top:none}
 .inner .section {padding-block:3rem}
 .inner .section p {max-width:50rem}
-.direction+.direction,.presentation+.presentation {margin-top:1.9rem;border-top:1px solid var(--line);padding-top:1.9rem}
+.direction+.direction {margin-top:1.9rem;border-top:1px solid var(--line);padding-top:1.9rem}
 .direction:target h3 {color:var(--blue)}
 .direction h3 {font-size:1.35rem}
 .presentation p {color:var(--sub);margin:.3rem 0}
@@ -112,7 +112,7 @@ footer {background:var(--tint);border-top:1px solid var(--line);padding:2.8rem 0
 .bottom p {margin-top:.55rem}
 .footlinks {display:grid;grid-template-columns:auto auto;gap:.35rem 3.3rem;font-weight:520}
 
-/* Teaching and student supervision */
+/* Teaching and expandable lists */
 .teaching .section {border:0;padding-block:2.6rem 0}
 .teaching .section:last-child {padding-bottom:1.75rem}
 .teaching .section h2 {
@@ -133,26 +133,54 @@ footer {background:var(--tint);border-top:1px solid var(--line);padding:2.8rem 0
 }
 .group-title::-webkit-details-marker {display:none}
 .group-title:focus-visible {outline-offset:-4px}
-.group-title:hover,.teaching-groups details[open]>.group-title {background:#e8f2fd}
+.group-title:hover,details[open]>.group-title {background:#e8f2fd}
 .group-title h3 {display:flex;align-items:center;gap:.8rem;font-size:1.13rem}
 .group-title h3::before {
   content:"";flex:none;width:.48rem;height:.48rem;border-radius:50%;background:var(--blue);
 }
-#supervision-groups .count {
-  font-size:.88rem;font-weight:600;line-height:1.6;letter-spacing:0;
+.group-title .count {
+  font:600 .88rem/1.6 DM,Arial,sans-serif;letter-spacing:0;
   color:var(--blue);background:#dbeafa;padding:0 .55rem;border-radius:1rem;
 }
 .group-title::after {
   content:"";flex:none;width:.52rem;height:.52rem;margin-right:.22rem;
   border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-25%) rotate(45deg);
 }
-.teaching-groups details[open]>.group-title::after {transform:translateY(25%) rotate(225deg)}
+details[open]>.group-title::after {transform:translateY(25%) rotate(225deg)}
 #supervision-groups .rows {padding:0 1.4rem 1rem}
 .course-body {padding:.6rem 1.4rem 1.3rem}
 .teaching .course-links {align-items:baseline;margin-top:1rem}
 .teaching .course-links details {flex:1 1 11rem;margin:0;font-size:1rem;font-weight:400;color:var(--body)}
 .teaching .course-links summary {font-size:.965rem;font-weight:620}
 .teaching #assistant .rows>div:first-child {padding-top:0}
+
+/* Tutorials, talks and posters */
+.talks .inner {padding-block:2rem 3.75rem}
+.talks .group-heading {justify-content:space-between}
+.talks .jump {margin:0}
+.talks .group-heading button {margin-left:auto}
+.presentation-groups>details {
+  margin:0;border:1px solid var(--line);border-radius:.65rem;overflow:hidden;
+}
+.presentation-groups>details+details {margin-top:1rem}
+.presentation-groups .group-title {margin:0;padding-block:1.25rem}
+.presentation-groups h2 {
+  display:flex;align-items:center;gap:.85rem;font-size:clamp(1.65rem,3vw,2rem);
+}
+.presentation-groups .icon {color:var(--blue);width:.94em;height:.94em}
+.presentation-list {padding:1.4rem}
+.presentation-list section+section {margin-top:2rem}
+.presentation-list section>h3 {
+  display:flex;align-items:center;gap:1rem;color:var(--blue);margin-bottom:1.2rem;
+}
+.presentation-list section>h3::after {content:"";flex:1;height:1px;background:var(--line)}
+.presentation+.presentation {margin-top:1.3rem;border-top:1px solid var(--line);padding-top:1.3rem}
+.presentation h3,.presentation h4 {
+  margin:0;font-size:1.13rem;line-height:1.4;font-weight:625;letter-spacing:-.018em;color:var(--ink);
+}
+.presentation p {font-size:1rem}
+.presentation p a {font-weight:550;text-decoration:underline;text-decoration-color:var(--line)}
+.presentation p a:hover {color:var(--blue);text-decoration-color:currentColor}
 @media(max-width:46rem){
   .teaching .inner .section {padding-block:2rem 0}
   .teaching .inner .section:last-child {padding-bottom:2rem}
@@ -161,6 +189,9 @@ footer {background:var(--tint);border-top:1px solid var(--line);padding:2.8rem 0
   .group-title {padding:.95rem 1rem}
   .group-title h3 {font-size:1.04rem;gap:.55rem}
   #supervision-groups .rows,.course-body {padding-inline:1rem}
+  .talks .inner {padding-block:1.5rem 2.5rem}
+  .presentation-groups .group-title,.presentation-list {padding:1rem}
+  .presentation-groups h2 {gap:.6rem}
 }
 @media(max-width:28rem){
   #supervision-heading {flex-basis:100%}
@@ -169,8 +200,9 @@ footer {background:var(--tint);border-top:1px solid var(--line);padding:2.8rem 0
 }
 @media print{
   .group-heading button,.group-title::after {display:none}
-  .teaching-groups {overflow:visible}
-  .teaching h2,.teaching summary,.teaching h3 {break-after:avoid}
+  .teaching-groups,.presentation-groups>details {overflow:visible}
+  .teaching h2,.group-title,.teaching h3,.presentation-list h3 {break-after:avoid}
+  .presentation {break-inside:avoid}
 }
 
 /* Publications */

@@ -32,14 +32,14 @@ if (news) {
   }
 }
 
-for (const group of document.querySelectorAll('#supervision-groups > details')) {
+for (const group of document.querySelectorAll('#supervision-groups > details, .presentation-groups > details')) {
   const count = document.createElement('span');
   count.className = 'count';
-  count.textContent = group.querySelectorAll('dt').length;
-  group.querySelector('summary h3').append(count);
+  count.textContent = group.querySelectorAll('dt, .presentation').length;
+  group.querySelector('.group-title').firstElementChild.append(count);
 }
 
-for (const button of document.querySelectorAll('.teaching .group-heading button')) {
+for (const button of document.querySelectorAll('.group-heading button[aria-controls]')) {
   const container = document.getElementById(button.getAttribute('aria-controls'));
   // Leave the nested semester lists under the reader's control.
   const groups = [...container.querySelectorAll(':scope > details')];
@@ -58,19 +58,24 @@ for (const button of document.querySelectorAll('.teaching .group-heading button'
   });
 }
 
-if (document.querySelector('.teaching-groups')) {
-  const openLinkedCourse = () => {
-    const course = document.querySelector('#course-groups > details:target');
-    if (course) course.open = true;
+if (document.querySelector('.teaching-groups, .presentation-groups')) {
+  const openLinkedGroup = hash => {
+    const target = document.getElementById(hash.slice(1));
+    const group = target?.closest('#course-groups > details, .presentation-groups > details');
+    if (group) group.open = true;
   };
-  openLinkedCourse();
-  window.addEventListener('hashchange', openLinkedCourse);
+  openLinkedGroup(location.hash);
+  window.addEventListener('hashchange', () => openLinkedGroup(location.hash));
+  // Reopen a closed list even when the link matches the current URL.
+  for (const link of document.querySelectorAll('.talks .jump a')) {
+    link.addEventListener('click', () => openLinkedGroup(link.hash));
+  }
 
-  // Print all supervision records, courses and semesters, then restore the screen.
+  // Print every entry, then restore the reader's choices.
   let closedForScreen;
   window.addEventListener('beforeprint', () => {
     if (closedForScreen) return;
-    closedForScreen = document.querySelectorAll('.teaching-groups details:not([open])');
+    closedForScreen = document.querySelectorAll('.teaching-groups details:not([open]), .presentation-groups details:not([open])');
     for (const group of closedForScreen) group.open = true;
   });
   window.addEventListener('afterprint', () => {
