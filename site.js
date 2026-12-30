@@ -32,11 +32,11 @@ if (news) {
   }
 }
 
-for (const group of document.querySelectorAll('#supervision-groups > details, .presentation-groups > details')) {
+for (const group of document.querySelectorAll('#supervision-groups > details, .section-groups > details, #members')) {
   const count = document.createElement('span');
   count.className = 'count';
-  count.textContent = group.querySelectorAll('dt, .presentation').length;
-  group.querySelector('.group-title').firstElementChild.append(count);
+  count.textContent = group.querySelectorAll('dt, article').length;
+  group.querySelector('h2, h3').append(count);
 }
 
 for (const button of document.querySelectorAll('.group-heading button[aria-controls]')) {
@@ -58,16 +58,16 @@ for (const button of document.querySelectorAll('.group-heading button[aria-contr
   });
 }
 
-if (document.querySelector('.teaching-groups, .presentation-groups')) {
+if (document.querySelector('.teaching-groups, .section-groups')) {
   const openLinkedGroup = hash => {
     const target = document.getElementById(hash.slice(1));
-    const group = target?.closest('#course-groups > details, .presentation-groups > details');
+    const group = target?.closest('#course-groups > details, .section-groups > details');
     if (group) group.open = true;
   };
   openLinkedGroup(location.hash);
   window.addEventListener('hashchange', () => openLinkedGroup(location.hash));
   // Reopen a closed list even when the link matches the current URL.
-  for (const link of document.querySelectorAll('.talks .jump a')) {
+  for (const link of document.querySelectorAll('.list-page .jump a')) {
     link.addEventListener('click', () => openLinkedGroup(link.hash));
   }
 
@@ -75,7 +75,7 @@ if (document.querySelector('.teaching-groups, .presentation-groups')) {
   let closedForScreen;
   window.addEventListener('beforeprint', () => {
     if (closedForScreen) return;
-    closedForScreen = document.querySelectorAll('.teaching-groups details:not([open]), .presentation-groups details:not([open])');
+    closedForScreen = document.querySelectorAll('.teaching-groups details:not([open]), .section-groups details:not([open])');
     for (const group of closedForScreen) group.open = true;
   });
   window.addEventListener('afterprint', () => {
