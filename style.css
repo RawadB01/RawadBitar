@@ -148,7 +148,9 @@ footer {background:var(--tint);border-top:1px solid var(--line);padding:2.8rem 0
 }
 #supervision-groups details[open] summary::after {transform:translateY(25%) rotate(225deg)}
 #supervision-groups .rows {padding:0 1.4rem 1rem}
-.teaching .direction .textlink {margin-top:.9rem}
+.teaching .course-links {align-items:baseline;margin-top:1rem}
+.teaching .course-links details {flex:1 1 11rem;margin:0;font-size:1rem;font-weight:400;color:var(--body)}
+.teaching .course-links summary {font-size:.965rem;font-weight:620}
 .teaching #assistant .rows>div:first-child {padding-top:0}
 @media(max-width:46rem){
   .teaching .inner .section {padding-block:2rem 0}
